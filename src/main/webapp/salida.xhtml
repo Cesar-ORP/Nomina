@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Empleados Listados</title>
+</h:head>
+<h:body>
+	<h2>Historial de Nóminas Registradas</h2>
+
+	<!-- h:dataTable genera la estructura de tabla automáticamente -->
+	<h:dataTable value="#{NomDAO.lista}" var="n" border="1" cellpadding="5">
+
+		<h:column>
+			<f:facet name="header">Identificación</f:facet>
+        #{n.id}
+    </h:column>
+
+		<h:column>
+			<f:facet name="header">Nombre Empleado</f:facet>
+        #{n.nombre}
+    </h:column>
+
+		<h:column>
+			<f:facet name="header">Días Trabajados</f:facet>
+        #{n.dias}
+    </h:column>
+
+		<h:column>
+			<f:facet name="header">Auxilio de transporte</f:facet>
+        #{n.auxilioTransporte}
+    </h:column>
+
+	<h:column>
+			<f:facet name="header">Descuento por salud</f:facet>
+        #{n.salud}
+    </h:column>
+    
+    <h:column>
+			<f:facet name="header">Descuento por pension</f:facet>
+        #{n.pension}
+    </h:column>
+    
+    <h:column>
+			<f:facet name="header">Salario Neto</f:facet>
+        #{n.salarioNeto}
+    </h:column>
+	</h:dataTable>
+</h:body>
+</html>
